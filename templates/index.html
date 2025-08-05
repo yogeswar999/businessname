@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Name Generator - NLP + Creativity</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-brain me-2"></i>
+                BusinessNameAI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">
+                        <i class="fas fa-lightbulb text-warning me-3"></i>
+                        AI-Powered Business Name Generator
+                    </h1>
+                    <p class="lead mb-5">
+                        Combining Natural Language Processing with creative algorithms to generate 
+                        unique, memorable business names for your venture.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Generator Section -->
+    <section class="generator-section py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-lg">
+                        <div class="card-body p-5">
+                            <h2 class="card-title text-center mb-4">
+                                <i class="fas fa-cogs me-2"></i>
+                                Generate Your Business Name
+                            </h2>
+                            
+                            <form id="nameGeneratorForm">
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <label for="industry" class="form-label fw-bold">Industry</label>
+                                        <select class="form-select" id="industry" name="industry">
+                                            <option value="general">General</option>
+                                            <option value="tech">Technology</option>
+                                            <option value="healthcare">Healthcare</option>
+                                            <option value="finance">Finance</option>
+                                            <option value="education">Education</option>
+                                            <option value="retail">Retail</option>
+                                            <option value="food">Food & Beverage</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="style" class="form-label fw-bold">Style</label>
+                                        <select class="form-select" id="style" name="style">
+                                            <option value="professional">Professional</option>
+                                            <option value="creative">Creative</option>
+                                            <option value="modern">Modern</option>
+                                            <option value="classic">Classic</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                                        <i class="fas fa-magic me-2"></i>
+                                        Generate Names
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section py-5" id="resultsSection" style="display: none;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <h3 class="text-center mb-4">
+                        <i class="fas fa-star text-warning me-2"></i>
+                        Generated Business Names
+                    </h3>
+                    <div class="row" id="nameResults">
+                        <!-- Generated names will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section py-5 bg-light">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card">
+                        <i class="fas fa-robot fa-3x text-primary mb-3"></i>
+                        <h4>NLP-Powered</h4>
+                        <p>Uses natural language processing patterns to create meaningful business names</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card">
+                        <i class="fas fa-palette fa-3x text-success mb-3"></i>
+                        <h4>Creative Algorithms</h4>
+                        <p>Combines creativity with data-driven approaches for unique name generation</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card">
+                        <i class="fas fa-industry fa-3x text-warning mb-3"></i>
+                        <h4>Industry-Specific</h4>
+                        <p>Tailored suggestions based on your specific industry and business type</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p>&copy; 2025 BusinessNameAI. Powered by Flask + NLP + Creativity</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
